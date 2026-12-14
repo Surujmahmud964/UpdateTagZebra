@@ -1,0 +1,230 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UPDATE TAG · Zebra Print</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5fb;color:#172033;font-family:Arial,"Noto Sans Bengali",sans-serif}header{padding:22px 18px;background:linear-gradient(120deg,#14213d,#2457d6);color:white}h1{font-size:22px;margin:0}header p{margin:8px 0 0;color:#dce7ff;font-size:13px}main{max-width:1000px;margin:18px auto;padding:0 14px 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:15px}.card{background:white;border:1px solid #dce3ee;border-radius:15px;padding:17px;box-shadow:0 5px 18px #1b31500b}h2{font-size:16px;margin:0 0 13px}.muted{font-size:12px;color:#64748b;line-height:1.5}.upload{border:2px dashed #9db4e8;background:#f7f9ff;border-radius:12px;padding:16px;text-align:center}input,select{width:100%;min-height:42px;padding:10px;border:1px solid #d5deeb;border-radius:9px;background:#fff;font-size:14px;color:#172033}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:14px 0}label{display:block;font-size:12px;font-weight:bold;color:#42506a;margin-bottom:5px}.field{min-width:0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}button{border:0;border-radius:9px;padding:11px 14px;font-weight:bold;cursor:pointer}.primary{background:#2457d6;color:white}.secondary{background:#eaf0ff;color:#2148a9}.danger{background:#fff0f0;color:#b42318}.status{font-size:12px;color:#087443;margin-top:9px}.queue-item{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #e4e9f1;font-size:12px}.preview-wrap{background:#e9edf5;border-radius:12px;padding:12px;overflow:auto;display:flex;justify-content:center}.tag{width:100mm;height:75mm;min-height:75mm;background:white;color:#111;padding:5mm;font-family:Arial,sans-serif;border:1px solid #ccd2dc}.tag h3{text-align:center;font-size:16pt;margin:0 0 3mm;border-bottom:1.5px solid;padding-bottom:2mm}.tag-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm 4mm}.tag-field{font-size:10pt;line-height:1.25;overflow-wrap:anywhere}.tag-field b{display:block;font-size:8pt;margin-bottom:1mm;color:#333}.tag-field strong{font-size:12pt}.full{grid-column:1/-1}.tag-footer{border-top:1px solid;margin-top:3mm;padding-top:2mm;font-size:9pt;display:flex;justify-content:space-between}.history-box{margin-top:18px;border-top:1px solid #e4e9f1;padding-top:14px}.history-tools{display:flex;gap:8px;margin:10px 0}.history-tools input{flex:1;min-width:0}.history-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #e4e9f1;font-size:12px}.history-info{min-width:0;line-height:1.5}.history-info strong{display:block;overflow-wrap:anywhere}.history-actions{display:flex;gap:5px;flex-shrink:0}.history-actions button{padding:8px 10px;font-size:11px}.history-empty{font-size:12px;color:#64748b;padding:10px 0}
+.tag{width:100mm;height:53mm;min-height:53mm;padding:0;border:0;background:#fff;color:#111;font-family:Arial,sans-serif}
+.print-table{width:100%;height:100%;border-collapse:collapse;display:flex;flex-direction:column}
+.print-row{display:grid;grid-template-columns:30% 70%;flex:1;min-height:0;border-bottom:1.1px solid #111}
+.print-row:first-child{border-top:1.1px solid #111}
+.print-label,.print-value{display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;padding:.5mm .8mm;font-size:9pt;font-weight:700;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.print-label{border-right:1.1px solid #111}
+.print-value{font-size:10pt;font-weight:700}
+@media(max-width:760px){main{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.tag{flex:none}}
+@media print{@page{size:100mm 53mm;margin:0}html,body{width:100mm!important;height:auto!important;margin:0!important;padding:0!important;background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}header,.no-print,main>.card:not(.print-card){display:none!important}main{display:block!important;width:100mm!important;max-width:none!important;margin:0!important;padding:0!important}.print-card{display:block!important;width:100mm!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}.preview-wrap{display:block!important;width:100mm!important;margin:0!important;padding:0!important;background:#fff!important;overflow:visible!important}.tag{display:block!important;box-sizing:border-box!important;width:100mm!important;height:53mm!important;min-height:53mm!important;margin:0!important;padding:0!important;border:0!important;page-break-after:always;break-after:page;overflow:hidden}.tag:last-child{page-break-after:auto;break-after:auto}}
+</style></head><body><header><h1>UPDATE TAG · ZEBRA PRINT</h1><p>Excel Upload → Code নির্বাচন → Order / Item / Color Auto Fill → Print</p></header>
+<main><section class="card no-print">
+<h2>১. Production Excel ফাইল আপলোড</h2><div class="upload"><label>Excel ফাইল</label><input type="file" id="file" accept=".xlsx,.xls"><p class="muted">Production Excel-এর 21-11-26 শিট থেকে ডাটা নেওয়া হবে।</p>
+<label style="margin-top:12px">অথবা Excel-এর Screenshot / Picture</label><input type="file" id="imageFile" accept="image/*"><p class="muted">টেবিলের ছবি আপলোড করলে Order Name, Acc Code, Item Name ও Color OCR দিয়ে পড়বে। পরিষ্কার ও সোজা ছবি দিন।</p></div><div id="status" class="status">এখনো Excel বা ছবি আপলোড করা হয়নি।</div>
+<h2 style="margin-top:22px">২. পণ্যের তথ্য নির্বাচন করুন</h2><p class="muted">প্রথমে Order Name নির্বাচন করুন। এরপর Code তালিকায় Code-এর পাশে Item Name-ও দেখা যাবে। Code নির্বাচন করলে Item Name ও Color অটোমেটিক বসবে।</p>
+<div class="grid">
+<div class="field"><label>১. Order Name</label><select id="order" disabled><option value="">আগে Excel আপলোড করুন</option></select></div>
+<div class="field"><label>২. Order Code / Acc Code</label><select id="code" disabled><option value="">আগে Order Name নির্বাচন করুন</option></select></div>
+<div class="field"><label>Item Name</label><select id="item" disabled><option value="">আগে Excel আপলোড করুন</option></select></div>
+<div class="field"><label>Color</label><select id="color" disabled><option value="">আগে Excel আপলোড করুন</option></select></div>
+</div>
+<h2 style="margin-top:22px">৩. ট্যাগের অন্যান্য তথ্য</h2><div class="grid">
+<div class="field full"><label>Operator খুঁজুন (Staff ID / Name)</label><input id="operatorSearch" placeholder="Staff ID অথবা নাম লিখে খুঁজুন"><select id="operatorSelect"><option value="">— Staff ID ও Name দেখে নির্বাচন করুন —</option></select></div>
+<div class="field"><label>Operator Name</label><input id="op" placeholder="নির্বাচিত Operator Name" readonly></div><div class="field"><label>Operator ID</label><input id="opid" placeholder="নির্বাচিত Staff ID" readonly></div>
+<div class="field"><label>Qty</label><input id="qty" placeholder="যেমন: 500"></div><div class="field"><label>Date (Print date)</label><input id="dateDisplay" readonly></div>
+<div class="field"><label>Shift নির্বাচন</label><select id="shift"><option value="A">A Shift</option><option value="N">N Shift</option><option value="B">B Shift</option></select></div>
+<div class="field"><label>Line</label><input id="line" placeholder="যেমন: A"></div>
+<div class="field"><label>MC</label><input id="mc" placeholder="যেমন: A5"></div><div class="field"><label>Sr Op</label><input id="sr" placeholder="Senior Operator"></div></div>
+<div class="actions"><button class="primary" id="add">＋ প্রিন্ট লিস্টে যোগ করুন</button><button class="secondary" id="reset">ফর্ম খালি করুন</button></div>
+<h2 style="margin-top:22px">৪. প্রিন্ট লিস্ট</h2><div id="queue"><p class="muted">এখনো কোনো ট্যাগ যোগ করা হয়নি।</p></div><div class="actions"><button class="primary" id="print">Zebra Printer দিয়ে Print</button><button class="danger" id="clear">সব মুছুন</button></div><p class="muted">Printer: Zebra ZT411CN নির্বাচন করুন। Printer Preferences-এ Label Size 100 × 53 mm, Media Type (আপনার লেবেল অনুযায়ী) Gap/Notch, তারপর Print dialog-এ Margins: None, Scale: 100%, Headers/Footers: Off দিন।</p><div class="history-box">
+<h2>৫. Tag List · সংরক্ষিত প্রিন্ট</h2>
+<p class="muted">প্রিন্ট করা ট্যাগগুলো এই মোবাইলেই সংরক্ষিত থাকবে। পরে সার্চ করে আবার প্রিন্ট করতে পারবেন।</p>
+<div class="history-tools"><input id="historySearch" placeholder="Code / Order / Item / Color দিয়ে খুঁজুন"><button class="secondary" id="refreshHistory">Refresh</button></div>
+<div id="tagHistory"><p class="history-empty">এখনো কোনো ট্যাগ সংরক্ষণ করা হয়নি।</p></div>
+</div>
+</section><section class="card print-card"><div class="no-print"><h2>লাইভ ট্যাগ প্রিভিউ</h2><p class="muted">নির্বাচিত তথ্য এখানে দেখা যাবে।</p></div><div class="preview-wrap"><div id="printArea"><div class="tag" id="preview"></div></div></div></section></main>
+<script>
+const HISTORY_KEY='update_tag_zebra_print_history_v1';const $=id=>document.getElementById(id);let records=[],queue=[],tagHistory=loadTagHistory();
+const STAFF_LIST=[{"id":"S171722","name":"Md Shahadat Hossain"},{"id":"248070","name":"Runa Aktar"},{"id":"1020708986","name":"Sharifa Begum"},{"id":"1020711599","name":"Muslima Akter"},{"id":"1020720185","name":"Selina Munda"},{"id":"1020723192","name":"Sonia Akter"},{"id":"1020723681","name":"Jaeda Khatun"},{"id":"1020723682","name":"Mst. Khadija Sarker"},{"id":"1020727375","name":"Akhi Begum"},{"id":"43649","name":"Md. Milon"},{"id":"51428","name":"Sirajul Islam"},{"id":"47632","name":"Gaiotri Rani Das"},{"id":"64686","name":"Md. Arifuzzaman"},{"id":"64712","name":"Shaikh Md. Jakir Hossain (Razzak)"},{"id":"69449","name":"Khuki Khatun"},{"id":"72126","name":"Md. Belal Hossain"},{"id":"75487","name":"Prodip Chandra Roy"},{"id":"79449","name":"Abdul Aziz"},{"id":"79053","name":"Shikha"},{"id":"124489","name":"Md. Hazrat Ali"},{"id":"193215","name":"Afzal Hossain"},{"id":"1020704195","name":"Sharif Miah"},{"id":"1020707741","name":"Md. Nazmul Islam"},{"id":"1020708647","name":"Md. Mominul Islam"},{"id":"1020710660","name":"Md.Ahammed Ali Sheikh"},{"id":"1020710763","name":"Joynal Abedin"},{"id":"1020716201","name":"Daliya Akter"},{"id":"1020716396","name":"Rita Rani Roy"},{"id":"1020717921","name":"Sultana Razia"},{"id":"1020719764","name":"Narayan Chandra Barman"},{"id":"1020720785","name":"Md. Tanjimul Islam"},{"id":"1020722708","name":"Md. Suruj Ali"},{"id":"1020723299","name":"Pobitro Mahato"},{"id":"1020723518","name":"Md. Sumon Mia"},{"id":"1020725201","name":"Md. Sajib Miah"},{"id":"1020727689","name":"Zharna"},{"id":"1020728600","name":"Md. Juwel Molla"},{"id":"1020729603","name":"Mitu Rani Das"},{"id":"1020729789","name":"Md. Nazmul Alam"},{"id":"1020732079","name":"Md. Forhadul Raton"},{"id":"1020732082","name":"Mithun Chandra Das"},{"id":"R000225348","name":"Md.Mohon"},{"id":"1020735709","name":"Md. Hafizul Islam"},{"id":"1020707072","name":"Rozi Akter"},{"id":"1020736436","name":"Md.Mobarak Ali"},{"id":"1020736507","name":"Dipu Miah"},{"id":"1020738783","name":"Sahana Akter Rekha"},{"id":"1020734827","name":"Mst. Asma Khatun"},{"id":"1020736685","name":"Uttama Rani Das"},{"id":"1020737226","name":"Shahina"},{"id":"177978","name":"Babul Mia"},{"id":"1020716854","name":"Tarek Mia"},{"id":"1020740218","name":"Azanta Rani Das"},{"id":"56005","name":"Ferdousi Begum"},{"id":"1020740381","name":"Seuly Begum"},{"id":"1020741007","name":"Choton Roy"},{"id":"1020741065","name":"Md. Naieem Mia"},{"id":"1020741552","name":"Mst. Mita Khatun"},{"id":"1020741550","name":"Sweety Akter"},{"id":"1020741628","name":"Mst. Alo Khatun"},{"id":"1020741634","name":"Shawn Mia"},{"id":"1020741891","name":"Soravita Akter"},{"id":"1020742341","name":"Mst. Munni Khatun"},{"id":"1020742446","name":"yesmin Akter"},{"id":"1020742966","name":"Niranjon Roy"},{"id":"333152","name":"Md. Bipul Sarker"},{"id":"1020707333","name":"Md. Akram Hossain"},{"id":"1020730785","name":"Amir Hossan"},{"id":"S106792","name":"MD. Monirul Islam"},{"id":"S115177","name":"Mhoiminul Islam"},{"id":"S115039","name":"Rupaly Khatun Sarabonti"},{"id":"S121421","name":"Safiur Rahman"},{"id":"S127172","name":"Mst. Nilufa Yeasmin"},{"id":"S133197","name":"Md Azizul Hakim"},{"id":"S135218","name":"Md.Milon Sarker"},{"id":"S137076","name":"Bithi Rani Sheel"},{"id":"S138215","name":"Mst Reka Begum"},{"id":"S138808","name":"Md.Abdullah Al Mamun"},{"id":"S139961","name":"Beauti Begum"},{"id":"S139963","name":"Mst.Sabia Begum Sweety"},{"id":"S133949","name":"Ripon Chandro Haolader"},{"id":"513951","name":"Md. Abdur Rahman Rony"},{"id":"S168206","name":"Pranto Kumar Roy"},{"id":"S132012","name":"FOKHRUL ISLAM KHANDAKAR"},{"id":"S168482","name":"Shujit Toppo"},{"id":"S123401","name":"Mst Parven Begum"},{"id":"S180569","name":"Mst Salma Begum"},{"id":"S184615","name":"Anik Biswas"},{"id":"S192446","name":"Md Alom Sheikh"},{"id":"S201113","name":"Rana Ahmed"},{"id":"S201778","name":"MD REJAUL KORIM"},{"id":"569596","name":"Syed Nazmus Sakib"},{"id":"S218069","name":"Anjila Hasda"},{"id":"S217969","name":"Sajib Chandra Barmon"},{"id":"S219025","name":"Swapan Chandra"},{"id":"S210430","name":"Jannatul Ferdaus"},{"id":"S228406","name":"Tajemul Islam"},{"id":"S228407","name":"Md. Samiul Islam"},{"id":"S203899","name":"Md Mofazzal Haque Sakib (Pack-02)"},{"id":"S231745","name":"Marzia Akter"},{"id":"580907","name":"Md Abdul Bashit Uddin"},{"id":"S246067","name":"Mahmudullah Hossain"},{"id":"S147069","name":"Sisir Soren"},{"id":"S246066","name":"Sumita Tudu"},{"id":"S230019","name":"Narayon Kumar Ghosh"},{"id":"S246583","name":"Md. Rakibul Hasan"},{"id":"S231391","name":"Sonjit Kumar Roy"},{"id":"42079","name":"Md. Zakir Ali"},{"id":"S222997","name":"Nitai Chandra Mohanta"},{"id":"S246071","name":"Mst Khadija Begum"},{"id":"S248263","name":"TAMANNA AKTER MIM"},{"id":"S248262","name":"Dharam Biswas"},{"id":"S248573","name":"Chinta Tudu"},{"id":"S249277","name":"KORNAL MURMU"},{"id":"S250172","name":"Mst Rebeka Begum"},{"id":"S231390","name":"Tushar Kumar Biswas"},{"id":"S250156","name":"Sohel Rana"},{"id":"S249971","name":"Shoriful Islam"},{"id":"S250170","name":"Nurnahar"},{"id":"S250174","name":"Mst Raziya Khatun"},{"id":"S250158","name":"MD. SHOHAN BABU"},{"id":"S250886","name":"Shamoly Basra"},{"id":"S250896","name":"Goutom Kumar Roy"},{"id":"S253692","name":"Sadik Shek"},{"id":"S253687","name":"Babu Mia"},{"id":"S253688","name":"Omor Faruk"},{"id":"S253686","name":"Sowrov Akondo"},{"id":"S253681","name":"Sifat Hasan"},{"id":"S253694","name":"Mohadeb Pahari"},{"id":"S258312","name":"Shajib"},{"id":"S258139","name":"Refat Hossen"},{"id":"S190978","name":"Oshi Pahan"},{"id":"S263532","name":"Md. Miladun Nabi"},{"id":"S262097","name":"Habiba"},{"id":"S264392","name":"Dilhoj Mia"},{"id":"S265969","name":"Gones Hasda"},{"id":"S265975","name":"MST SUBORNA KHATUN"},{"id":"S265576","name":"Roman"},{"id":"S265572","name":"Roni chandra Barman"},{"id":"S265571","name":"Shahin Hossain"},{"id":"S267205","name":"Fahima"},{"id":"S266925","name":"Tomalika"},{"id":"S272603","name":"Ramim Hawlader"},{"id":"S272545","name":"Biplob Hossen"},{"id":"S272601","name":"Sumi Uira"},{"id":"S272544","name":"Abdullah"},{"id":"S273239","name":"Basudev Chandra roy"},{"id":"S274222","name":"Feerdus Hasan"},{"id":"S274386","name":"Mst. Asia Khatun"},{"id":"S274390","name":"Mst. Sonia Aktar"},{"id":"S274219","name":"Bibi Julekha"},{"id":"S274226","name":"Mst. Akahi Akter"},{"id":"S276674","name":"Aktarujjaman"},{"id":"S276703","name":"Shohag Hawlader"},{"id":"S282365","name":"Md. Mahidul Islam"},{"id":"S281683","name":"FAHIM MIAH"},{"id":"S243504","name":"Razu Tudu"},{"id":"S243509","name":"Fatema"},{"id":"S283503","name":"Shamim"}];
+function renderOperatorOptions(filter=''){
+ const q=filter.trim().toLowerCase();
+ const sel=$('operatorSelect'), current=sel.value;
+ const matches=STAFF_LIST.filter(p=>(p.id+' '+p.name).toLowerCase().includes(q));
+ sel.innerHTML='<option value="">— Staff ID ও Name দেখে নির্বাচন করুন —</option>'+matches.map(p=>`<option value="${esc(p.id)}">${esc(p.id)} — ${esc(p.name)}</option>`).join('');
+ if(matches.some(p=>p.id===current))sel.value=current;
+}
+$('operatorSearch').oninput=()=>renderOperatorOptions($('operatorSearch').value);
+$('operatorSelect').onchange=()=>{
+ const person=STAFF_LIST.find(p=>p.id===$('operatorSelect').value);
+ $('op').value=person?person.name:'';
+ $('opid').value=person?person.id:'';
+ updatePreview();
+};
+renderOperatorOptions();
+
+function loadTagHistory(){try{return JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]')}catch(e){return []}}
+function saveTagHistory(){try{localStorage.setItem(HISTORY_KEY,JSON.stringify(tagHistory))}catch(e){alert('মোবাইলে জায়গা বা browser storage সমস্যা হওয়ায় Tag List সংরক্ষণ করা যায়নি।')}}
+function renderHistory(){
+ const q=($('historySearch')?.value||'').trim().toLowerCase();
+ const found=tagHistory.map((d,i)=>({...d,_index:i})).filter(d=>[d.order,d.code,d.item,d.color,d.qty,d.printedAt].join(' ').toLowerCase().includes(q)).reverse();
+ $('tagHistory').innerHTML=found.length?found.map(d=>`<div class="history-item"><div class="history-info"><strong>${esc(d.code)} · ${esc(d.item)}</strong><span>${esc(d.order)} · ${esc(d.color)} · Qty: ${esc(d.qty)}<br>Print: ${esc(d.printedAt||d.date)}</span></div><div class="history-actions"><button class="primary" onclick="reprintTag(${d._index})">আবার Print</button><button class="danger" onclick="deleteHistoryTag(${d._index})">×</button></div></div>`).join(''):'<p class="history-empty">কোনো ট্যাগ পাওয়া যায়নি।</p>';
+}
+window.reprintTag=i=>{const d=tagHistory[i];if(d)printTags([d])};
+window.deleteHistoryTag=i=>{if(!confirm('এই সংরক্ষিত ট্যাগটি মুছে ফেলবেন?'))return;tagHistory.splice(i,1);saveTagHistory();renderHistory()};
+function s(v){return v==null?'':String(v).trim()}
+function uniq(a){return [...new Set(a.filter(Boolean))]}
+function fillOptions(id,values,selected){let el=$(id),old=selected??el.value;el.innerHTML='<option value="">— নির্বাচন করুন —</option>'+values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');el.value=values.includes(old)?old:'';el.disabled=!values.length}
+function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function loadRecords(rows,sourceLabel){
+ records=rows.map(x=>({order:s(x.order),code:s(x.code),item:s(x.item),color:s(x.color)}))
+  .filter(x=>x.code&&(x.order||x.item||x.color));
+ records=records.filter((x,i,a)=>a.findIndex(y=>y.code===x.code&&y.order===x.order&&y.item===x.item&&y.color===x.color)===i);
+ if(!records.length)throw Error('প্রয়োজনীয় Order Name, Acc Code, Item Name ও Color ডাটা পাওয়া যায়নি।');
+ $('order').disabled=false;$('code').disabled=true;
+ fillOptions('order',uniq(records.map(x=>x.order)));
+ fillOptions('code',[]);fillOptions('item',[]);fillOptions('color',[]);
+ $('status').textContent=`✓ ${sourceLabel} থেকে ${records.length}টি পণ্যের রেকর্ড পাওয়া গেছে।`;
+ updatePreview();
+}
+$('file').onchange=e=>{
+ let f=e.target.files[0];if(!f)return;let r=new FileReader();
+ r.onload=ev=>{try{
+  let wb=XLSX.read(ev.target.result,{type:'array'});
+  // তারিখ-নামযুক্ত সব Sheet থেকে সবচেয়ে নতুন তারিখটি বেছে নিন।
+  // উদাহরণ: 13-12-26 এবং 12-12-26 থাকলে 13-12-26 নেওয়া হবে।
+  function sheetDate(name){
+   const m=String(name).trim().match(/(?:^|[^0-9])(\d{1,2})[-_/.](\d{1,2})[-_/.](\d{2}|\d{4})(?:$|[^0-9])/);
+   if(!m)return null;
+   const day=Number(m[1]),month=Number(m[2]);
+   let year=Number(m[3]);if(year<100)year+=2000;
+   const d=new Date(Date.UTC(year,month-1,day));
+   if(d.getUTCFullYear()!==year||d.getUTCMonth()!==month-1||d.getUTCDate()!==day)return null;
+   return d;
+  }
+  const datedSheets=wb.SheetNames.map(name=>({name,date:sheetDate(name)})).filter(x=>x.date);
+  if(!datedSheets.length)throw Error('ফাইলে DD-MM-YY তারিখের নামে কোনো Sheet পাওয়া যায়নি।');
+  datedSheets.sort((a,b)=>b.date-a.date);
+  const sn=datedSheets[0].name;
+  let data=XLSX.utils.sheet_to_json(wb.Sheets[sn],{defval:''});
+  loadRecords(data.map(x=>({order:x['Order Name'],code:x['Acc Code'],item:x['Item Name'],color:x['Color']})),sn+' (সবচেয়ে নতুন তারিখের Sheet)');
+ }catch(err){$('status').textContent='সমস্যা: '+err.message}};
+ r.readAsArrayBuffer(f);
+};
+
+$('imageFile').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ $('status').textContent='ছবি পড়া হচ্ছে… অনুগ্রহ করে অপেক্ষা করুন।';
+ try{
+  if(!window.Tesseract)throw Error('OCR লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ দিয়ে আবার চেষ্টা করুন।');
+  const bitmap=await createImageBitmap(f);
+  const W=bitmap.width,H=bitmap.height;
+  const result=await Tesseract.recognize(f,'eng',{
+   logger:m=>{if(m.status==='recognizing text')$('status').textContent='ছবি পড়া হচ্ছে… '+Math.round((m.progress||0)*100)+'%';}
+  });
+  const words=(result.data.words||[]).filter(w=>w.text&&w.confidence>=15&&w.bbox);
+  if(!words.length)throw Error('ছবির লেখা OCR দিয়ে শনাক্ত করা যায়নি।');
+  // Group words into table rows using their actual pixel positions.
+  const pts=words.map(w=>({
+   text:String(w.text).trim(),
+   x:(w.bbox.x0+w.bbox.x1)/2/W,
+   y:(w.bbox.y0+w.bbox.y1)/2/H,
+   top:w.bbox.y0/H,
+   bottom:w.bbox.y1/H
+  })).filter(w=>w.text);
+  pts.sort((a,b)=>a.y-b.y);
+  const lines=[];
+  for(const w of pts){
+   let line=lines.find(l=>Math.abs(l.y-w.y)<Math.max(0.010,(w.bottom-w.top)*0.7));
+   if(!line){line={y:w.y,words:[]};lines.push(line);}
+   line.words.push(w);
+   line.y=line.words.reduce((n,x)=>n+x.y,0)/line.words.length;
+  }
+  const parsed=[];
+  for(const line of lines){
+   const cell=(lo,hi)=>line.words.filter(w=>w.x>=lo&&w.x<hi).sort((a,b)=>a.x-b.x).map(w=>w.text).join(' ').trim();
+   // Column centers from the supplied production-sheet screenshot:
+   // MC 0-.036, Order .036-.108, Acc Code .108-.151,
+   // Item Name .151-.374, Color .46-.641.
+   let order=cell(.036,.108);
+   let code=cell(.108,.151).replace(/[^0-9A-Za-z-]/g,'');
+   let item=cell(.151,.374);
+   let color=cell(.46,.641);
+   if(code && /[0-9]/.test(code) && (order||item||color)){
+    parsed.push({order,code,item,color});
+   }
+  }
+  // Remove header/footer and OCR duplicates.
+  const clean=parsed.filter(r=>!/^(acc|acc code|code)$/i.test(r.code)&&!/order.?nam/i.test(r.order));
+  if(!clean.length){
+   $('status').textContent='ছবি পড়া হয়েছে, কিন্তু কলামের ডাটা আলাদা করা যায়নি। পুরো Excel টেবিলের সোজা ছবি দিন; সম্ভব হলে Excel ফাইল ব্যবহার করুন।';
+   return;
+  }
+  loadRecords(clean,'ছবি OCR');
+  $('status').textContent+=' · OCR-এ পড়া তথ্য নির্বাচন করার আগে Excel-এর সঙ্গে মিলিয়ে নিন।';
+ }catch(err){
+  $('status').textContent='ছবি থেকে ডাটা পড়া যায়নি: '+err.message+'। পুরো টেবিল, পরিষ্কার ও সোজা ছবি দিন।';
+ }finally{try{bitmap.close()}catch(_){}}
+};
+function todayText(){const d=new Date();return String(d.getDate()).padStart(2,'0')+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getFullYear()).slice(-2)}
+function chosen(){return {code:$('code').value,order:$('order').value,item:$('item').value,color:$('color').value,op:$('op').value,opid:$('opid').value,qty:$('qty').value,date:todayText(),shift:$('shift').value,line:$('line').value,mc:$('mc').value,sr:$('sr').value}}
+function setRecord(rec){if(!rec)return;['code','order','item','color'].forEach(k=>{let vals=uniq(records.map(x=>x[k]));fillOptions(k,vals,rec[k])});updatePreview()}
+function onSelect(k){
+ if(k==='order'){
+  const order=$('order').value;
+  const codeRows=order?records.filter(r=>r.order===order):[];
+  const codes=uniq(codeRows.map(r=>r.code));
+  const codeEl=$('code');codeEl.innerHTML='<option value="">— Code ও Item Name দেখুন —</option>'+codes.map(c=>{const its=uniq(codeRows.filter(r=>r.code===c).map(r=>r.item));return `<option value="${esc(c)}">${esc(c)}  —  ${esc(its.join(' / '))}</option>`}).join('');codeEl.disabled=!codes.length;
+  fillOptions('item',[]);fillOptions('color',[]);
+  updatePreview();return;
+ }
+ if(k==='code'){
+  const order=$('order').value,code=$('code').value;
+  const rec=records.find(r=>r.order===order&&r.code===code);
+  if(rec){fillOptions('item',uniq(records.filter(r=>r.order===order&&r.code===code).map(r=>r.item)),rec.item);fillOptions('color',uniq(records.filter(r=>r.order===order&&r.code===code).map(r=>r.color)),rec.color);}
+  else{fillOptions('item',[]);fillOptions('color',[]);}
+  updatePreview();
+ }
+}
+$('order').onchange=()=>onSelect('order');
+$('code').onchange=()=>onSelect('code');
+function tag(d){
+ const row=(label,value)=>`<div class="print-row"><div class="print-label">${label}</div><div class="print-value">${esc(value||'')}</div></div>`;
+ return `<div class="print-table">
+ ${row('Oder Name',d.order)}
+ ${row('Code',d.code)}
+ ${row('Item Name',d.item)}
+ ${row('Color',d.color)}
+ ${row('Qty',d.qty?d.qty+' PCS':'')}
+ ${row('Op Name',d.op)}
+ ${row('Op ID',d.opid)}
+ ${row('Date & Shift',d.date+'   ('+d.shift+')')}
+ ${row('Line & MC','Line: '+(d.line||'—')+'                    MC: '+(d.mc||'—'))}
+ ${row('Sr Op',d.sr)}
+ </div>`;
+}
+function updatePreview(){$('preview').innerHTML=tag(chosen())}
+['qty','line','mc','sr'].forEach(k=>$(k).oninput=updatePreview);$('shift').onchange=updatePreview;$('dateDisplay').value=todayText();
+$('add').onclick=()=>{let d=chosen();if(!d.order||!d.code){alert('প্রথমে Order Name, তারপর Order Code নির্বাচন করুন।');return}queue.push(d);renderQueue()};
+function renderQueue(){$('queue').innerHTML=queue.length?queue.map((d,i)=>`<div class="queue-item"><span>${i+1}. ${esc(d.code)} · ${esc(d.item)} · ${esc(d.color)}</span><button class="danger" onclick="removeQ(${i})">×</button></div>`).join(''):'<p class="muted">এখনো কোনো ট্যাগ যোগ করা হয়নি।</p>'}
+window.removeQ=i=>{queue.splice(i,1);renderQueue()};
+$('reset').onclick=()=>{['code','order','item','color'].forEach(k=>$(k).value='');['op','opid','qty','line','mc','sr'].forEach(k=>$(k).value='');$('operatorSearch').value='';$('operatorSelect').value='';$('shift').value='A';$('dateDisplay').value=todayText();updatePreview()};
+$('clear').onclick=()=>{queue=[];renderQueue()};
+function printTags(tags){
+ if(!tags.length)return;
+ $('dateDisplay').value=todayText();
+ if (window.AndroidPrinter && typeof window.AndroidPrinter.printTags === 'function') {
+  window.AndroidPrinter.printTags(JSON.stringify(tags));
+  return;
+ }
+ $('printArea').innerHTML=tags.map(d=>`<div class="tag">${tag(d)}</div>`).join('');
+ window.print();
+ $('printArea').innerHTML='<div class="tag" id="preview"></div>';
+ updatePreview();
+}
+$('print').onclick=()=>{
+ if(!queue.length){alert('প্রথমে ট্যাগ যোগ করুন।');return}
+ const printDate=todayText(),printedAt=new Date().toLocaleString('en-GB');
+ const saved=queue.map(d=>({...d,date:printDate,printedAt,historyId:Date.now()+'_'+Math.random().toString(36).slice(2,8)}));
+ tagHistory.push(...saved);saveTagHistory();renderHistory();
+ printTags(saved);
+};
+$('historySearch').oninput=renderHistory;
+$('refreshHistory').onclick=renderHistory;
+renderHistory();
+updatePreview();
+</script></body></html>
